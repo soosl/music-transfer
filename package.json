@@ -1,0 +1,22 @@
+{
+  "name": "music-transfer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "tsc",
+    "cli": "node --env-file-if-exists=.env dist/src/cli.js",
+    "test": "tsc && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@dvxch/yandex-music": "0.4.1",
+    "youtubei.js": "18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.3"
+  }
+}

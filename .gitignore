@@ -1,0 +1,11 @@
+.env*
+!.env.example
+data/
+node_modules/
+dist/
+*.log
+*cookie*
+*token*
+client_secret*
+*.har
+.DS_Store
