@@ -1,4 +1,4 @@
-import { find } from "../src/match.js";
+import { find } from "../backend/integrations/youtube/search.js";
 const cases: [string, string, string, number][] = [
   ["Coldplay", "Yellow", "Parachutes", 267],
   ["Adele", "Hello", "25", 295],

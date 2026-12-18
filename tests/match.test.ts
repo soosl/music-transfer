@@ -1,8 +1,14 @@
+import { select } from "../backend/domain/select.js";
+import { norm } from "../backend/domain/matching/normalize.js";
+import { rank, decide } from "../backend/domain/matching/rank.js";
+import {
+  plan,
+  additions,
+  stages,
+  remainingWork,
+} from "../backend/transfer/plan.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rank, decide, norm } from "../src/match.js";
-import { additions, plan, stages, remainingWork } from "../src/import.js";
-import { select } from "../src/core.js";
 const a = {
   title: "Группа крови",
   artists: ["Кино"],

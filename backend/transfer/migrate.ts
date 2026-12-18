@@ -1,76 +1,20 @@
-import { setTimeout as delay } from "node:timers/promises";
 import { randomUUID } from "node:crypto";
-import { budget, channel, pages, yt, Rejected } from "./google.js";
+import { type Options } from "../../shared/music.js";
+import { ensure } from "../utils/errors.js";
+import { save } from "../storage/files.js";
+import { log, progress } from "../utils/log.js";
 import {
-  ensure,
-  read,
-  save,
-  log,
-  progress,
-  type Matches,
-  type Collection,
-  type Options,
-  type Song,
-} from "./core.js";
-type Target = {
-  id?: string;
-  marker: string;
-  items: string[];
-  pending?: string[];
-  creating?: boolean;
-};
-export type State = {
-  channel?: string;
-  ratings: Record<string, "existing" | "added" | "dislike" | "pending">;
-  targets: Record<string, Target>;
-  options?: Options;
-};
-export function state(dir: string): State {
-  return read(dir + "state.json", { ratings: {}, targets: {} });
-}
-export function plan(c: Collection, tracks: Song[], m: Matches, o: Options) {
-  const allowed = new Set(tracks.map((t) => t.id));
-  const ids = (items: { id: string }[]) => [
-    ...new Set(
-      items
-        .filter((t) => allowed.has(t.id))
-        .map((t) => m[t.id]?.selected)
-        .filter((v): v is string => !!v),
-    ),
-  ];
-  const lists =
-    o.backup === false
-      ? []
-      : [{ key: "backup", title: "Яндекс Музыка — импорт", ids: ids(tracks) }];
-  if (o.lists)
-    for (const p of c.lists) {
-      const ordered = p.items
-        .filter((e) => allowed.has(e.id))
-        .map((e) => m[e.id]?.selected)
-        .filter((id): id is string => !!id);
-      if (ordered.length || (!p.items.length && !o.limit))
-        lists.push({ key: p.key, title: p.title, ids: ordered });
-    }
-  return { likes: o.likes ? ids(c.likes) : [], lists };
-}
+  channel,
+  yt,
+  pages,
+  Rejected,
+} from "../integrations/youtube/google.js";
+import { budget } from "../integrations/youtube/quota.js";
+import { state } from "./state.js";
+import { plan, additions, stages, type Plan } from "./plan.js";
+import { setTimeout as delay } from "node:timers/promises";
 const equal = (a: string[], b: string[]) =>
   a.length === b.length && a.every((v, i) => v === b[i]);
-export function additions(current: string[], desired: string[]) {
-  // Match occurrences from left to right so deliberate repeats keep their positions.
-  let cursor = 0;
-  const missing = desired.flatMap((id, position) => {
-    if (current[cursor] === id) {
-      cursor++;
-      return [];
-    }
-    return [{ id, position }];
-  });
-  ensure(
-    cursor === current.length,
-    "Изменился порядок или состав. Остановлено для проверки.",
-  );
-  return missing;
-}
 export async function transfer(
   dir: string,
   p: ReturnType<typeof plan>,
@@ -286,41 +230,6 @@ function reserveWrite() {
   );
 }
 
-type Plan = ReturnType<typeof plan>;
-export function stages(p: Plan): Plan[] {
-  return [
-    ...(p.likes.length ? [{ likes: p.likes, lists: [] }] : []),
-    ...p.lists
-      .filter((l) => l.key !== "backup")
-      .map((l) => ({ likes: [], lists: [l] })),
-    ...p.lists
-      .filter((l) => l.key === "backup" && l.ids.length)
-      .map((l) => ({ likes: [], lists: [l] })),
-  ];
-}
-export function remainingWork(p: Plan, s: State) {
-  const likes = p.likes.filter(
-    (id) => !s.ratings[id] || s.ratings[id] === "pending",
-  ).length;
-  const lists = p.lists.filter((l) => l.key !== "backup" || l.ids.length);
-  const creations = lists.filter((l) => !s.targets[l.key]?.id).length;
-  const missing = (backup: boolean) =>
-    lists
-      .filter((l) => (l.key === "backup") === backup)
-      .reduce(
-        (n, l) => n + additions(s.targets[l.key]?.items ?? [], l.ids).length,
-        0,
-      );
-  const playlistItems = missing(false),
-    backupItems = missing(true);
-  return {
-    likes,
-    creations,
-    playlistItems,
-    backupItems,
-    writeUnits: 50 * (likes + creations + playlistItems + backupItems),
-  };
-}
 export async function migrate(dir: string, p: Plan, o: Options) {
   for (const stage of stages(p)) {
     log("Этап — " + (stage.lists[0]?.key ?? "лайки"));

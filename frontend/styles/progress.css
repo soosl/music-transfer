@@ -1,0 +1,105 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  padding: 32px 38px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 85% 15%, #bd69d9, transparent 49%),
+    linear-gradient(117deg, #382084, #6a43d7 56%, #8848d0);
+  box-shadow: 0 12px 30px #45289118;
+  margin-bottom: 36px;
+}
+.wave {
+  z-index: -1;
+  position: absolute;
+  width: 68%;
+  height: 88%;
+  right: 0;
+  top: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+.route {
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 20px 0;
+}
+.hero .route {
+  margin: 0;
+}
+.route > svg {
+  margin: 0 5px;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ya {
+  background: #ffcb13;
+}
+.ya svg {
+  width: 100%;
+}
+.yt {
+  background: #ff183e;
+}
+.yt i {
+  width: 21px;
+  height: 21px;
+  border: 1.4px solid white;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+}
+.yt i:after {
+  content: "";
+  border-left: 7px solid white;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  margin-left: 2px;
+}
+.number {
+  margin: 26px 0 1px;
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: -3px;
+}
+.number span {
+  font-size: 26px;
+  letter-spacing: -1px;
+  color: #e3d9ff;
+}
+.hero strong,
+.sub {
+  font-size: 14px;
+  font-weight: 450;
+  color: #efe8ff;
+}
+.hero b {
+  font-size: 21px;
+}
+.meter {
+  height: 9px;
+  border-radius: 20px;
+  margin: 14px 0 17px;
+  background: #ffffff42;
+  overflow: hidden;
+}
+.meter div {
+  height: 100%;
+  background: white;
+  border-radius: 20px;
+}
+.sub {
+  justify-content: start;
+  gap: 7px;
+}
+.sub span {
+  margin-left: auto;
+}

@@ -1,7 +1,10 @@
 import { createServer } from "node:http";
 import { randomBytes, createHash } from "node:crypto";
+import { ensure, Stop } from "../../utils/errors.js";
+import { read, save } from "../../storage/files.js";
+import { log } from "../../utils/log.js";
+import { charge } from "./quota.js";
 import { setTimeout as delay } from "node:timers/promises";
-import { ensure, log, read, save, Stop } from "./core.js";
 const client_id = process.env.GOOGLE_CLIENT_ID ?? "",
   client_secret = process.env.GOOGLE_CLIENT_SECRET ?? "";
 const credentials = { client_id, client_secret };
@@ -29,7 +32,10 @@ async function token(params: Record<string, string>) {
   expiry = Date.now() + (auth.expires_in - 90) * 1000;
   if (auth.refresh_token) save("google.json", { refresh: auth.refresh_token });
 }
-export async function login() {
+export async function login(
+  showLink: (url: string) => void = (url) =>
+    console.log("Открой локально в браузере " + url),
+) {
   ensure(client_id && client_secret, "Заполни данные Google в .env");
   const state = secret(),
     code_verifier = secret();
@@ -58,8 +64,8 @@ export async function login() {
         if (code) resolve(code);
         else reject(new Stop("Вход отменён"));
       });
-      console.log(
-        "Открой локально в браузере https://accounts.google.com/o/oauth2/v2/auth?" +
+      showLink(
+        "https://accounts.google.com/o/oauth2/v2/auth?" +
           new URLSearchParams({
             client_id,
             redirect_uri,
@@ -87,26 +93,6 @@ export async function login() {
   }
 }
 type Params = Record<string, string>;
-export function budget() {
-  const day = new Date().toLocaleDateString("sv-SE", {
-    timeZone: "America/Los_Angeles",
-  });
-  const q = read("quota.json", { day, used: 0 });
-  const used = q.day === day ? q.used : 0;
-  return {
-    day,
-    used,
-    remaining: Number(process.env.DAILY_BUDGET || 9500) - used,
-  };
-}
-function charge(cost: number) {
-  const { day, used, remaining } = budget();
-  ensure(
-    cost <= remaining,
-    "Локальный дневной бюджет исчерпан. Продолжи после полуночи Pacific.",
-  );
-  save("quota.json", { day, used: used + cost });
-}
 export class Rejected extends Stop {}
 export async function yt(
   path: string,

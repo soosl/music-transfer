@@ -1,0 +1,185 @@
+small,
+.time {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+h2 small {
+  font-size: 17px;
+  margin-left: 5px;
+}
+.search {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  gap: 9px;
+  padding: 11px 14px;
+  color: var(--muted);
+}
+.search input {
+  background: none;
+  border: 0;
+  font-size: 14px;
+  outline: none;
+  width: 216px;
+}
+.search:focus-within {
+  border-color: var(--violet);
+}
+.filters {
+  margin-bottom: 16px;
+  gap: 3px;
+}
+.filters button {
+  padding: 9px 13px;
+}
+.selected small {
+  color: inherit;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.pad {
+  padding: 24px;
+}
+.song {
+  padding: 14px 22px;
+  gap: 15px;
+  color: inherit;
+  border-bottom: 1px solid #f0eff5;
+}
+.song:last-child {
+  border: 0;
+}
+.song:hover {
+  background: #faf9ff;
+  text-decoration: none;
+}
+.art {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 10px;
+  background: linear-gradient(
+    140deg,
+    hsl(var(--h) 75% 72%),
+    hsl(calc(var(--h) + 43) 54% 37%)
+  );
+}
+.title {
+  flex: 1;
+  min-width: 0;
+}
+.title > * {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.title small {
+  margin-top: 4px;
+}
+.title strong {
+  font-weight: 600;
+}
+.time {
+  width: 13%;
+  font-variant-numeric: tabular-nums;
+}
+.waiting,
+.ok {
+  width: 155px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ok {
+  color: #138364;
+}
+.waiting {
+  color: #8053c5;
+}
+.song > svg {
+  color: #9693a8;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+p,
+aside {
+  color: #615d71;
+  line-height: 1.6;
+}
+aside {
+  background: #eee9fd;
+  color: #5136a0;
+  padding: 15px 19px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+aside svg {
+  flex: none;
+}
+.job {
+  position: sticky;
+  top: 10px;
+  z-index: 2;
+  box-shadow: 0 4px 20px #30188a10;
+}
+fieldset label {
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding: 16px 0;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  accent-color: var(--violet);
+  width: 19px;
+  height: 19px;
+  margin-left: auto;
+}
+label + button,
+fieldset .line {
+  margin: 16px 0 0;
+}
+fieldset button + button {
+  margin-left: 8px;
+}
+fieldset .song {
+  padding: 16px 0;
+}
+input[type="url"] {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  cursor: text;
+  font-weight: 400;
+}
+progress {
+  display: block;
+  width: 100%;
+  margin: 10px 0 20px;
+  accent-color: var(--violet);
+}
+footer {
+  justify-content: center;
+  padding: 18px;
+}
+.spin {
+  animation: spin 1.3s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

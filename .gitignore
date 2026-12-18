@@ -9,3 +9,10 @@ dist/
 client_secret*
 *.har
 .DS_Store
+.local/
+google.json
+credentials*.json
+*.pem
+*.key
+coverage/
+*.tsbuildinfo

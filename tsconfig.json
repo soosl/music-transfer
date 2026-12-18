@@ -1,11 +1,18 @@
 {
   "compilerOptions": {
-    "target": "ES2023",
     "module": "NodeNext",
+    "target": "ES2023",
     "strict": true,
     "skipLibCheck": true,
+    "noUnusedLocals": true,
     "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["src", "test"]
+  "include": [
+    "backend/**/*.ts",
+    "cli/**/*.ts",
+    "shared/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["**/dist/**", "**/node_modules/**", "**/data/**"]
 }

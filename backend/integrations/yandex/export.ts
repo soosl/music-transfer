@@ -1,18 +1,15 @@
-import { Client } from "@dvxch/yandex-music";
 import { existsSync, readFileSync, mkdirSync } from "node:fs";
+import { Client } from "@dvxch/yandex-music";
 import {
-  read,
-  csv,
-  ensure,
-  save,
-  log,
-  hash,
-  progress,
-  type Collection,
   type Song,
   type Entry,
   type List,
-} from "./core.js";
+  type Collection,
+} from "../../../shared/music.js";
+import { ensure } from "../../utils/errors.js";
+import { hash } from "../../utils/hash.js";
+import { read, save, csv } from "../../storage/files.js";
+import { log, progress } from "../../utils/log.js";
 type Raw = Record<string, any>;
 function rows(x: unknown): Raw[] {
   ensure(Array.isArray(x), "Яндекс вернул неполный список");
@@ -46,7 +43,7 @@ export async function source(full = false) {
     process.env.YANDEX_TOKEN ||
     (existsSync("data/ym.token") &&
       readFileSync("data/ym.token", "utf8").trim());
-  ensure(token, "Нет авторизации Яндекса. Выполни node login.mjs");
+  ensure(token, "Нет авторизации Яндекса. Выполни node cli/login.mjs");
   const api = new Client({ token });
   const get = async (path: string): Promise<any> =>
     api.request.get(api.baseUrl + path);
@@ -54,7 +51,7 @@ export async function source(full = false) {
   const uid = String(status?.account?.uid);
   ensure(
     /^\d+$/.test(uid) && Number(uid) > 0,
-    "Яндекс не подтвердил аккаунт. Повтори node login.mjs",
+    "Яндекс не подтвердил аккаунт. Повтори node cli/login.mjs",
   );
   const root = "/users/" + uid;
   const [a, b] = await Promise.allSettled([

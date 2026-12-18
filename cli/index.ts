@@ -1,30 +1,34 @@
 import {
   existsSync,
-  mkdirSync,
-  unlinkSync,
-  writeFileSync,
   readFileSync,
+  mkdirSync,
+  writeFileSync,
+  unlinkSync,
 } from "node:fs";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
-import { source } from "./yandex.js";
-import { search, find, retryMissing } from "./match.js";
-import { login, channel, budget } from "./google.js";
-import { plan, transfer, state, migrate, remainingWork } from "./import.js";
-import { report } from "./report.js";
 import {
-  hash,
-  ensure,
-  log,
-  progress,
-  read,
-  save,
-  select,
-  Stop,
   type Collection,
   type Matches,
   type Options,
-} from "./core.js";
+} from "../shared/music.js";
+import { ensure, Stop } from "../backend/utils/errors.js";
+import { hash } from "../backend/utils/hash.js";
+import { read, save } from "../backend/storage/files.js";
+import { log, progress } from "../backend/utils/log.js";
+import { select } from "../backend/domain/select.js";
+import {
+  search,
+  find,
+  retryMissing,
+} from "../backend/integrations/youtube/search.js";
+import { channel, login } from "../backend/integrations/youtube/google.js";
+import { budget } from "../backend/integrations/youtube/quota.js";
+import { source } from "../backend/integrations/yandex/export.js";
+import { state } from "../backend/transfer/state.js";
+import { plan, remainingWork } from "../backend/transfer/plan.js";
+import { transfer, migrate } from "../backend/transfer/migrate.js";
+import { report } from "../backend/reports/report.js";
 process.umask(0o077);
 mkdirSync("data/cache", { recursive: true, mode: 0o700 });
 const flag = { type: "boolean" } as const;

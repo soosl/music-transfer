@@ -6,17 +6,27 @@
     "node": ">=22.14"
   },
   "scripts": {
-    "build": "tsc",
-    "cli": "node --env-file-if-exists=.env dist/src/cli.js",
-    "test": "tsc && node --test dist/test/*.test.js"
+    "build": "tsc && node scripts/build-web.mjs",
+    "cli": "node --env-file-if-exists=.env dist/cli/index.js",
+    "test": "npm run build && node --test dist/tests/*.test.js tests/web.test.mjs",
+    "start": "node scripts/build-web.mjs && node --env-file-if-exists=backend/.env backend/dist/server.mjs",
+    "typecheck": "tsc --noEmit && tsc -p frontend",
+    "format:check": "prettier --check backend frontend cli tests scripts shared docs README.md package.json tsconfig.json",
+    "format": "prettier --write backend frontend cli tests scripts shared docs README.md package.json tsconfig.json"
   },
   "dependencies": {
     "@dvxch/yandex-music": "0.4.1",
-    "youtubei.js": "18.3.0"
+    "youtubei.js": "18.3.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
     "prettier": "^3.6.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2"
   }
 }

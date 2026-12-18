@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #23212d;
+  background: #f7f7fb;
+  --violet: #6943d6;
+  --muted: #737183;
+  --edge: #e7e6ef;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input[type="url"] {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 14px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.15s;
+}
+button:hover:not(:disabled) {
+  background: #efebfd;
+  color: #6039c4;
+}
+button:disabled {
+  opacity: 0.44;
+  cursor: default;
+}
+button.primary {
+  background: var(--violet);
+  color: white;
+  border-color: transparent;
+}
+button.primary:hover:not(:disabled) {
+  background: #5330b6;
+  color: white;
+}
+a {
+  color: var(--violet);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+nav,
+main {
+  width: min(100% - 48px, 1000px);
+  margin: auto;
+}
+nav,
+.word,
+.tabs,
+.local,
+.line,
+.heading,
+.tag,
+.route,
+.filters,
+.song,
+.search,
+label,
+aside,
+footer,
+.waiting,
+.ok {
+  display: flex;
+  align-items: center;
+}
+nav {
+  height: 76px;
+  justify-content: space-between;
+  gap: 20px;
+}
+.word {
+  font-weight: 750;
+  font-size: 19px;
+  letter-spacing: -0.7px;
+  gap: 10px;
+}
+.word svg {
+  color: white;
+  background: linear-gradient(135deg, #9763fa, #562dcc);
+  border-radius: 11px;
+  padding: 6px;
+  width: 35px;
+  height: 35px;
+}
+.tabs {
+  margin-right: auto;
+  padding-left: 24px;
+  gap: 6px;
+}
+.tabs button,
+.filters button {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+.tabs .active,
+.filters .selected {
+  color: #5b35c4;
+  background: #eee9fc;
+}
+.local,
+.tag,
+footer {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 7px;
+}
+.local i {
+  width: 7px;
+  height: 7px;
+  background: #25b48d;
+  box-shadow: 0 0 0 4px #def7f0;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+main {
+  padding: 36px 0;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+h1 {
+  font-size: 32px;
+}
+h2 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.heading,
+.line {
+  justify-content: space-between;
+  gap: 14px;
+}
+.heading {
+  margin-bottom: 20px;
+}

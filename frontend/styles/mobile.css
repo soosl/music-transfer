@@ -1,0 +1,101 @@
+@media (max-width: 680px) {
+  nav,
+  main {
+    width: calc(100% - 28px);
+  }
+  nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 15px 0;
+    gap: 12px;
+  }
+  .tabs {
+    order: 3;
+    padding: 0;
+  }
+  .tabs button {
+    padding: 9px 12px;
+  }
+  main {
+    padding-top: 22px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .tag {
+    font-size: 12px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hero {
+    padding: 20px;
+    margin-bottom: 23px;
+    border-radius: 17px;
+  }
+  .route {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .logo {
+    width: 26px;
+    height: 26px;
+  }
+  .number {
+    font-size: 45px;
+  }
+  .wave {
+    width: 63%;
+  }
+  .sub span,
+  .time,
+  .song > svg {
+    display: none;
+  }
+  .search,
+  .search input {
+    width: 100%;
+  }
+  .filters button {
+    padding: 9px 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .song {
+    padding: 12px;
+    gap: 10px;
+  }
+  .art {
+    width: 32px;
+    height: 32px;
+  }
+  .ok,
+  .waiting {
+    width: auto;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .title strong {
+    font-size: 13px;
+  }
+  .title small {
+    font-size: 12px;
+  }
+  .pad {
+    padding: 16px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  fieldset button + button {
+    margin: 8px 0 0;
+  }
+  fieldset .line button {
+    margin: 0;
+  }
+  input[type="url"] {
+    flex-basis: 100%;
+  }
+}

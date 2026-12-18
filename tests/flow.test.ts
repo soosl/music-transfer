@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { source } from "../src/yandex.js";
-import { read, save, type Collection } from "../src/core.js";
+import { source } from "../backend/integrations/yandex/export.js";
+import { read, save } from "../backend/storage/files.js";
+import type { Collection } from "../shared/music.js";
 test("Экспорт, обрыв после успешной вставки, resume и защита оценок", async (t) => {
   const old = process.cwd();
   process.chdir(mkdtempSync(tmpdir() + "/music-test-"));
@@ -113,7 +114,7 @@ test("Экспорт, обрыв после успешной вставки, res
   );
   assert.equal(c.lists[1].key, "saved-321-4");
   assert.equal(c.likes[0].added, "2025");
-  const { transfer } = await import("../src/import.js");
+  const { transfer } = await import("../backend/transfer/migrate.js");
   const p = {
     likes: ["a", "b", "c"],
     lists: [{ key: "backup", title: "backup", ids: ["a", "b", "c"] }],
@@ -127,7 +128,7 @@ test("Экспорт, обрыв после успешной вставки, res
   assert.equal(writes.length, 6);
   assert.equal(firstRead, false);
   assert.equal(conflict, false);
-  const { migrate } = await import("../src/import.js");
+  const { migrate } = await import("../backend/transfer/migrate.js");
   await migrate(dir, p, o);
   assert.equal(writes.length, 6);
   assert.equal(playlists.length, 1);
